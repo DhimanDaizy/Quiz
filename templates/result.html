@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Results</title>
+    <style>
+        body {
+            background: linear-gradient(to top right, #e0f7fa, #f1f8e9);
+            font-family: 'Comic Sans MS', cursive;
+            text-align: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .score-box {
+            background-color: #fff3e0;
+            padding: 30px;
+            border-radius: 25px;
+            display: inline-block;
+            border: 5px dashed #ffcc80;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            animation: pop 1s ease-in-out;
+            max-width: 90%;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #ff7043;
+        }
+
+        h2 {
+            color: #4caf50;
+            font-size: 24px;
+        }
+
+        table {
+            margin-top: 50px;
+            width: 95%;
+            margin-left: auto;
+            margin-right: auto;
+            border-collapse: collapse;
+            font-size: 16px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px;
+            border: 1px solid #66bb6a;
+        }
+
+        th {
+            background-color: #81c784;
+            color: white;
+        }
+
+        tr:nth-child(2) td {
+            background-color: #fff9c4;
+            font-weight: bold;
+        }
+
+        .confetti {
+            font-size: 30px;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg);}
+            100% { transform: rotate(360deg);}
+        }
+
+        .ribbon {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 24px;
+            background-color: #ffd54f;
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: #5d4037;
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+            transform: rotate(-10deg);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1, h2 {
+                font-size: 20px;
+            }
+
+            .score-box {
+                padding: 20px;
+            }
+
+            table, th, td {
+                font-size: 14px;
+            }
+
+            .ribbon {
+                font-size: 18px;
+                padding: 6px 14px;
+            }
+
+            .confetti {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            tr {
+                margin-bottom: 20px;
+                background: #f9fbe7;
+                padding: 10px;
+                border-radius: 10px;
+            }
+
+            th {
+                background-color: transparent;
+                color: #388e3c;
+                text-align: left;
+            }
+
+            td {
+                text-align: left;
+                padding: 6px 10px;
+            }
+
+            td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                display: inline-block;
+                width: 110px;
+                color: #2e7d32;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ribbon">🏅 You're a Star!</div>
+
+    <div class="score-box">
+        <h1>🎉 Yay {{ name }}! 🎉</h1>
+        <div class="confetti">🌟✨🎈🎊</div>
+        <h2>You scored: <strong>{{ score }}/10</strong></h2>
+        <p>Keep it up, quiz champion! 🧠💪</p>
+    </div>
+
+    <h2 style="margin-top: 60px;">🎓 All Participants</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>👦 Name</th>
+                <th>📚 Class</th>
+                <th>📖 Subject</th>
+                <th>⭐ Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in all_scores %}
+            <tr>
+                <td data-label="Name">{{ entry.name }}</td>
+                <td data-label="Class">{{ entry.class_level }}</td>
+                <td data-label="Subject">{{ entry.subject.replace('_', ' ') }}</td>
+                <td data-label="Score">{{ entry.score }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Subject</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(to top right, #e0f7fa, #ffe0f0);
+            text-align: center;
+            font-family: 'Comic Sans MS', cursive;
+            overflow-x: hidden;
+        }
+
+        h1, h2 {
+            margin-top: 30px;
+            color: #ff6f61;
+            animation: bounce 2s infinite;
+            padding: 0 15px;
+        }
+
+        .subject-box {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 40px auto;
+            max-width: 1200px;
+            padding: 0 20px;
+            z-index: 2;
+            position: relative;
+        }
+
+        form {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 20px;
+            width: 200px;
+            min-width: 160px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            flex-grow: 1;
+            flex-shrink: 0;
+        }
+
+        form:hover {
+            transform: scale(1.05);
+        }
+
+        button {
+            background-color: #ffb347;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+            transition: background 0.3s ease-in-out;
+        }
+
+        button:hover {
+            background-color: #ff9900;
+        }
+
+        /* Cloud animation */
+        .cloud {
+            position: absolute;
+            background: #fff;
+            width: 100px;
+            height: 60px;
+            border-radius: 50%;
+            top: 20px;
+            animation: floatCloud 30s linear infinite;
+            z-index: 1;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: #fff;
+            width: 80px;
+            height: 80px;
+            top: -20px;
+            border-radius: 50%;
+        }
+
+        .cloud::before { left: -40px; }
+        .cloud::after { right: -40px; }
+
+        .cloud1 { left: -200px; animation-delay: 0s; }
+        .cloud2 { left: -300px; top: 120px; animation-delay: 10s; }
+
+        @keyframes floatCloud {
+            from { transform: translateX(0); }
+            to { transform: translateX(2000px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .subject-box {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            form {
+                width: 80%;
+                max-width: 300px;
+            }
+
+            h1, h2 {
+                font-size: 20px;
+            }
+
+            button {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            form {
+                width: 90%;
+                padding: 15px;
+            }
+
+            button {
+                font-size: 14px;
+                padding: 10px;
+            }
+
+            .cloud {
+                width: 70px;
+                height: 40px;
+            }
+
+            .cloud::before,
+            .cloud::after {
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating clouds -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+    <!-- Content -->
+    <h1>Hi {{ name }}! 👋</h1>
+    <h2>Choose a Subject to Start Quiz 🧠</h2>
+
+    <div class="subject-box">
+        {% for subject in ['English_Grammar', 'Writing', 'Maths', 'Science','Hindi','Social Science','Current Affairs'] %}
+        <form method="POST" action="/quiz/{{ subject }}">
+            <input type="hidden" name="name" value="{{ name }}">
+            <input type="hidden" name="age" value="{{ age }}">
+            <input type="hidden" name="class" value="{{ class_level }}">
+            <button type="submit">{{ subject.replace('_', ' ') }}</button>
+        </form>
+        {% endfor %}
+    </div>
+</body>
+</html>
